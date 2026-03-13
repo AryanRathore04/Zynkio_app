@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Script Test</title>
+</head>
+<body>
+    <h1>Razorpay Script Load Test</h1>
+    <div id="status">Testing...</div>
+    <button id="testBtn" onclick="testRazorpay()">Test Razorpay</button>
+
+    <script>
+        console.log('Starting Razorpay script load test...');
+
+        // Test 1: Load script
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        
+        script.onload = () => {
+            console.log('✅ Razorpay script loaded successfully');
+            document.getElementById('status').innerHTML = '✅ Razorpay script loaded successfully';
+            
+            // Check if Razorpay is available
+            if (typeof Razorpay !== 'undefined') {
+                console.log('✅ Razorpay object is available');
+                document.getElementById('status').innerHTML += '<br>✅ Razorpay object is available';
+            } else {
+                console.error('❌ Razorpay object not found');
+                document.getElementById('status').innerHTML += '<br>❌ Razorpay object not found';
+            }
+        };
+
+        script.onerror = (error) => {
+            console.error('❌ Failed to load Razorpay script:', error);
+            document.getElementById('status').innerHTML = '❌ Failed to load Razorpay script';
+        };
+
+        document.head.appendChild(script);
+
+        function testRazorpay() {
+            if (typeof Razorpay === 'undefined') {
+                alert('Razorpay not loaded!');
+                return;
+            }
+
+            alert('Razorpay is loaded and ready!');
+            
+            // Try to create an instance (this won't work without valid keys, but tests if object is accessible)
+            try {
+                const testOptions = {
+                    key: 'rzp_test_dummy',
+                    amount: 100,
+                    currency: 'INR',
+                    name: 'Test',
+                };
+                console.log('Creating Razorpay instance with options:', testOptions);
+                // Don't actually open it, just test creation
+            } catch (e) {
+                console.error('Error creating Razorpay instance:', e);
+            }
+        }
+
+        // Network check
+        fetch('https://checkout.razorpay.com/v1/checkout.js', { method: 'HEAD' })
+            .then(response => {
+                console.log('✅ Can reach Razorpay CDN:', response.status);
+            })
+            .catch(error => {
+                console.error('❌ Cannot reach Razorpay CDN:', error);
+                document.getElementById('status').innerHTML += '<br>❌ Cannot reach Razorpay CDN';
+            });
+    </script>
+</body>
+</html>

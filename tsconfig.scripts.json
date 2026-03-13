@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "isolatedModules": false
+  },
+  "include": ["scripts/**/*.ts", "models/**/*.ts", "lib/**/*.ts"]
+}
