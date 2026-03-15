@@ -3,18 +3,18 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { Search, MapPin, User, Calendar, UserCircle, Tag } from "lucide-react";
+import { Search, User, Calendar, UserCircle, Tag, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
 interface BottomNavProps {
   className?: string;
-  activeTab?: "explore" | "nearby" | "bookings" | "offers" | "profile";
+  activeTab?: "home" | "explore" | "bookings" | "offers" | "profile";
 }
 
 export function BottomNav({
   className,
-  activeTab = "explore",
+  activeTab = "home",
 }: BottomNavProps) {
   // Safely access useAuth with fallback
   let user = null;
@@ -37,10 +37,9 @@ export function BottomNav({
   const isLoggedIn = mounted && user;
 
   const navItems = [
+    { id: "home", icon: Home, label: "Home", href: "/" },
     { id: "explore", icon: Search, label: "Explore", href: "/salons" },
-    { id: "nearby", icon: MapPin, label: "Nearby", href: "/salons?nearby=1" },
     { id: "bookings", icon: Calendar, label: "Bookings", href: "/bookings" },
-    // Offers link is always visible regardless of auth state
     { id: "offers", icon: Tag, label: "Offers", href: "/offers", isNotification: false },
     {
       id: "profile",

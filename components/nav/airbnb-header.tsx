@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { Button } from "@/components/ui/button";
@@ -82,12 +83,17 @@ export function AirbnbHeader({ className, bg }: AirbnbHeaderProps) {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 hover:scale-105 transition-transform"
+            className="flex items-center hover:opacity-80 transition-opacity"
           >
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">B</span>
+            <div className="relative h-9 w-28 overflow-hidden">
+              <Image
+                src="/logo/zinkyo-logo.jpeg"
+                alt="Zynkio"
+                fill
+                className="object-cover object-center"
+                priority
+              />
             </div>
-            <span className="text-xl font-bold text-primary">Zynkio</span>
           </Link>
 
           {/* Navigation Links - Desktop */}

@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import type { Route } from "next";
 import { Button } from "@/components/ui/button";
@@ -346,20 +347,17 @@ export function SimpleHeader({ className, style }: SimpleHeaderProps) {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0"
+            className="flex items-center hover:opacity-80 transition-opacity flex-shrink-0"
           >
-            <div className="w-7 h-7 flex items-center justify-center">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-6 h-6 text-primary"
-                fill="currentColor"
-              >
-                <path d="M17.5 6.5C15.5 4.5 12 5 12 5s-.5 3.5 1.5 5.5c1.5 1.5 4 2 5.5.5S19.5 8.5 17.5 6.5zM6.5 17.5c2-2 5.5-1.5 5.5-1.5s.5-3.5-1.5-5.5C9 9 6.5 8.5 5 10S4.5 15.5 6.5 17.5z" />
-              </svg>
+          <div className="relative h-8 w-24 overflow-hidden">
+              <Image
+                src="/logo/zinkyo-logo.jpeg"
+                alt="Zynkio"
+                fill
+                className="object-cover object-center"
+                priority
+              />
             </div>
-            <span className="text-lg font-bold text-foreground">
-              {settings.platformName}
-            </span>
           </Link>
 
           {/* Navigation Links - Desktop */}

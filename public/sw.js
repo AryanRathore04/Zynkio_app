@@ -1,7 +1,7 @@
 // Service Worker for offline functionality
-const CACHE_NAME = "cityscroll-v1.0.1";
-const STATIC_CACHE_NAME = "cityscroll-static-v1.0.1";
-const DYNAMIC_CACHE_NAME = "cityscroll-dynamic-v1.0.1";
+const CACHE_NAME = "zynkio-v1.1.0";
+const STATIC_CACHE_NAME = "zynkio-static-v1.1.0";
+const DYNAMIC_CACHE_NAME = "zynkio-dynamic-v1.1.0";
 
 // Resources to cache immediately
 const STATIC_ASSETS = [
@@ -54,7 +54,8 @@ self.addEventListener("activate", (event) => {
               return (
                 cacheName !== STATIC_CACHE_NAME &&
                 cacheName !== DYNAMIC_CACHE_NAME &&
-                cacheName.startsWith("cityscroll-")
+                cacheName.startsWith("cityscroll-") ||
+                cacheName.startsWith("zynkio-")
               );
             })
             .map((cacheName) => {
@@ -202,32 +203,34 @@ async function handleNavigationRequest(request) {
       <html>
         <head>
           <title>Zynkio - Offline</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
           <style>
-            body { 
+            body {
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-              display: flex; 
-              align-items: center; 
-              justify-content: center; 
-              height: 100vh; 
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              height: 100vh;
               margin: 0;
-              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-              color: white;
+              background: #E1D4C3;
+              color: #222;
               text-align: center;
+              padding: 1.5rem;
             }
-            .container { max-width: 400px; padding: 2rem; }
-            h1 { font-size: 2rem; margin-bottom: 1rem; }
-            p { font-size: 1.1rem; line-height: 1.6; opacity: 0.9; }
+            .icon { width: 64px; height: 64px; background: #536D50; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+            h1 { font-size: 1.5rem; margin-bottom: 0.75rem; font-weight: 700; }
+            p { font-size: 1rem; line-height: 1.6; color: #555; max-width: 320px; }
+            .retry { margin-top: 2rem; background: #536D50; color: #FCFAED; border: none; padding: 12px 32px; border-radius: 100px; font-size: 0.875rem; font-weight: 600; cursor: pointer; min-height: 48px; }
           </style>
         </head>
         <body>
-          <div class="container">
-            <h1>🔌 You're Offline</h1>
-            <p>
-              No internet connection detected. Please check your connection and try again.
-              Your bookings and account information will be available once you're back online.
-            </p>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#FCFAED"><path d="M17.5 6.5C15.5 4.5 12 5 12 5s-.5 3.5 1.5 5.5c1.5 1.5 4 2 5.5.5S19.5 8.5 17.5 6.5zM6.5 17.5c2-2 5.5-1.5 5.5-1.5s.5-3.5-1.5-5.5C9 9 6.5 8.5 5 10S4.5 15.5 6.5 17.5z"/></svg>
           </div>
+          <h1>No Internet Connection</h1>
+          <p>Please check your network and try again.</p>
+          <button class="retry" onclick="location.reload()">Try Again</button>
         </body>
       </html>
       `,

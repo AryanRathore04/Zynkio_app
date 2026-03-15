@@ -1,18 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useEffect } from "react";
 
 export default function MobileLogoHeader({ bg }: { bg?: string }) {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { settings } = useSiteSettings();
 
   // Only access useAuth after component mounts to avoid SSR issues
   let user = null;
@@ -43,19 +42,16 @@ export default function MobileLogoHeader({ bg }: { bg?: string }) {
         style={{ paddingTop: "env(safe-area-inset-top, 0px)", backgroundColor: bg }}
       >
         <div className="container mx-auto px-4 flex items-center justify-between h-14">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 flex items-center justify-center">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-6 h-6 text-primary"
-                fill="currentColor"
-              >
-                <path d="M17.5 6.5C15.5 4.5 12 5 12 5s-.5 3.5 1.5 5.5c1.5 1.5 4 2 5.5.5S19.5 8.5 17.5 6.5zM6.5 17.5c2-2 5.5-1.5 5.5-1.5s.5-3.5-1.5-5.5C9 9 6.5 8.5 5 10S4.5 15.5 6.5 17.5z" />
-              </svg>
+          <Link href="/" className="flex items-center">
+            <div className="relative h-8 w-24 overflow-hidden">
+              <Image
+                src="/logo/zinkyo-logo.jpeg"
+                alt="Zynkio"
+                fill
+                className="object-cover object-center"
+                priority
+              />
             </div>
-            <span className="text-lg font-bold text-foreground">
-              {settings.platformName}
-            </span>
           </Link>
 
           <div className="flex items-center gap-2">

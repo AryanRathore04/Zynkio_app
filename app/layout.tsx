@@ -129,6 +129,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FCFAED" },
     { media: "(prefers-color-scheme: dark)", color: "#121212" },
@@ -143,6 +144,24 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${poppins.variable} ${manrope.variable}`}>
       <head>
+        {/* PWA Manifest */}
+        <link rel="manifest" href="/manifest.json" />
+
+        {/* Favicon */}
+        <link rel="icon" href="/logo/zinkyo-logo.ico" sizes="any" />
+        <link rel="icon" href="/logo/zinkyo-logo.jpeg" type="image/jpeg" />
+
+        {/* Apple Web App Meta Tags */}
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Zynkio" />
+        <link rel="apple-touch-icon" href="/logo/zinkyo-logo.jpeg" />
+
+        {/* Mobile App Meta Tags */}
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="application-name" content="Zynkio" />
+        <meta name="format-detection" content="telephone=no" />
+
         {/* Preconnect to external domains for faster loading */}
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />

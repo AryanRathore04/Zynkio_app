@@ -143,7 +143,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "X-Frame-Options",
-            value: "DENY",
+            value: "SAMEORIGIN",
           },
           {
             key: "X-Content-Type-Options",
@@ -169,15 +169,15 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://apis.google.com https://checkout.razorpay.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://checkout.razorpay.com https://vercel.live",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https: blob:",
-              "connect-src 'self' https://vercel.live https://api.razorpay.com https://lumberjack.razorpay.com https://api.cloudinary.com https://*.s3.*.amazonaws.com https://s3.amazonaws.com https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org",
-              "frame-src 'self' https://api.razorpay.com",
+              "connect-src 'self' https://vercel.live https://*.vercel-insights.com https://api.razorpay.com https://lumberjack.razorpay.com https://api.cloudinary.com https://*.s3.*.amazonaws.com https://s3.amazonaws.com https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org https://*.cloudfront.net",
+              "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
               "object-src 'none'",
               "base-uri 'self'",
-              "form-action 'self'",
+              "form-action 'self' https://api.razorpay.com",
               "upgrade-insecure-requests",
             ].join("; "),
           },
@@ -214,6 +214,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // /privacy-policy → /privacy (store-required canonical URL)
+        {
+          source: "/privacy-policy",
+          destination: "/privacy",
+        },
         // /salons-in-{city} → /city-services/{city}/salons
         {
           source: "/salons-in-:city",

@@ -456,25 +456,6 @@ export default async function HomePage() {
             blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwABmQAAA="
           />
           <div className="absolute inset-0 bg-black/50" />
-          {/* Decorative floating SVG elements — low opacity */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
-            {/* Leaf pattern top-left */}
-            <svg className="absolute -top-8 -left-8 w-64 h-64 text-white/[0.04]" viewBox="0 0 200 200" fill="currentColor">
-              <path d="M100 10C60 10 20 50 20 100c30-40 60-60 80-60s50 20 80 60c0-50-40-90-80-90z" />
-            </svg>
-            {/* Spa stone shapes bottom-right */}
-            <svg className="absolute -bottom-4 -right-4 w-48 h-48 text-white/[0.04]" viewBox="0 0 200 200" fill="currentColor">
-              <ellipse cx="100" cy="140" rx="80" ry="40" />
-              <ellipse cx="100" cy="100" rx="60" ry="30" />
-              <ellipse cx="100" cy="70" rx="40" ry="20" />
-            </svg>
-            {/* Scissors icon center-right */}
-            <svg className="absolute top-1/4 right-[10%] w-20 h-20 text-white/[0.06]" fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
-              <circle cx="6" cy="6" r="3" />
-              <circle cx="6" cy="18" r="3" />
-              <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" />
-            </svg>
-          </div>
         </div>
 
         {/* Hero Content */}
@@ -553,23 +534,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Decorative Wave Divider */}
-      <div className="relative h-12 md:h-16 bg-background overflow-hidden" aria-hidden="true">
-        <svg className="absolute bottom-0 w-full h-full text-muted/30" preserveAspectRatio="none" viewBox="0 0 1440 64" fill="none">
-          <path d="M0 32C240 0 480 64 720 32C960 0 1200 64 1440 32V64H0V32Z" fill="currentColor" opacity="0.3" />
-          <path d="M0 40C360 12 720 56 1080 28C1260 14 1350 20 1440 40V64H0V40Z" fill="currentColor" opacity="0.15" />
-        </svg>
-      </div>
-
       {/* Salons by Category - Client Component with Location Filtering */}
       <HomePageSalons categorizedSalons={categorizedSalons} />
-
-      {/* Decorative Wave Divider before Footer */}
-      <div className="relative h-10 md:h-14 bg-background overflow-hidden" aria-hidden="true">
-        <svg className="absolute bottom-0 w-full h-full text-muted" preserveAspectRatio="none" viewBox="0 0 1440 56" fill="none">
-          <path d="M0 28C360 56 720 0 1080 28C1260 42 1350 35 1440 28V56H0V28Z" fill="currentColor" opacity="0.2" />
-        </svg>
-      </div>
 
       {/* Footer */}
       <footer className="bg-muted py-10 border-t border-border">
@@ -604,7 +570,7 @@ export default async function HomePage() {
                 </li>
                 <li>
                   <Link
-                    href="/help"
+                    href="/contact"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     Contact
@@ -683,34 +649,34 @@ export default async function HomePage() {
               <ul className="space-y-2 text-sm">
                 <li>
                   <Link
-                    href="/privacy"
+                    href="/privacy-policy"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
-                    Privacy
+                    Privacy Policy
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/privacy"
+                    href="/terms-of-service"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
-                    Terms
+                    Terms of Service
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/privacy"
+                    href="/refund-policy"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
-                    Cookies
+                    Refund Policy
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/privacy"
+                    href="/contact"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
-                    Accessibility
+                    Contact Us
                   </Link>
                 </li>
               </ul>
@@ -772,7 +738,7 @@ export default async function HomePage() {
       <div className="h-20 lg:hidden" />
 
       {/* Mobile Bottom Navigation */}
-      <BottomNav activeTab="explore" />
+      <BottomNav activeTab="home" />
     </div>
   );
 }
